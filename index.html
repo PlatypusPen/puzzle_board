@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"  content="width=500, initial-scale=1.0, user-scalable=yes">
+    <!--  -->
+    <title>Simple Puzzle Board</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #ffffff;   /* 网页底色白色，与格子内部一致 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            padding: 20px;
+        }
+
+        .grid-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 18px;
+        }
+
+        /* 网格容器：通过 gap + 背景色实现浅边框 */
+        .grid {
+            display: grid;
+            background-color: rgb(34, 34, 34);
+            gap: 1px;
+            padding: 1px;
+            width: min(85vw, 85vh, 560px);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+        }
+
+        /* 每个格子：白色背景，无任何鼠标交互样式 */
+        .cell {
+            background-color: #ffffff;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+        }
+
+        /* 完全无 hover / active 效果，保证无交互感 */
+        /* .cell:hover,
+        .cell:active {
+            background-color: #ffffff;
+        } */
+
+        .caption {
+            font-size: 0.85rem;
+            color: #030303;
+            letter-spacing: 0.3px;
+            background: #fefefe;
+            padding: 6px 16px;
+            border-radius: 3px;
+            /* border: 0.5px solid #f0f0f0; */
+        }
+
+        @media (max-width: 500px) {
+            .grid {
+                width: 92vw;
+            }
+            .caption {
+                font-size: 0.7rem;
+            }
+        }
+    </style>
+
+<script>
+    console.log("head");
+</script>
+</head>
+<body>
+<div class="grid-wrapper">
+    <div class="caption">Puzzle Board</div>
+    <div class="grid" id="gridContainer"></div>
+</div>
+<script>
+    // 定义网格大小（可根据需要修改，目前写死为10）
+    const n = 14;   // 未来可以轻松改成 8、12 等任意正整数
+
+    // 获取容器元素
+    const gridContainer = document.getElementById('gridContainer');
+
+    // 设置 grid 容器的列数（CSS Grid 列数）
+    gridContainer.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
+    const numCells = n * n;
+    // 循环生成 n * n 个格子
+    for (let i = 0; i < numCells; i++) {
+        const cell = document.createElement('div');
+        cell.classList.add('cell');
+        gridContainer.appendChild(cell);
+    }
+</script>
+</body>
+</html>
