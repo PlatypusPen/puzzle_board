@@ -105,44 +105,42 @@
         cell.classList.add('cell', 'empty');  // 初始状态为 empty
         gridContainer.appendChild(cell);
     }
+    
+    // generate a dict map 0 to yin and 2 to yang
+    const stateMap = {
+        0: 'yin',
+        2: 'yang'
+    };
 
-    // 绘制功能：鼠标左键涂黑
-    let isDrawing = false;
+    // 绘制功能：左键涂 yin（蓝），右键涂 yang（黄）
+    let drawingButton = null;   // 0 = 左键, 2 = 右键, null = 未按下
 
-    function drawCell(cell, c) {
-        switch (c) {
-            case 0:
-                cell.style.backgroundColor = '#000000';
-                break;
-            case 1:
-                cell.style.backgroundColor = '#ffffff';
-                break;
-        }
-    }
+    gridContainer.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+    });
 
     gridContainer.addEventListener('mousedown', (e) => {
-        if (e.button === 0) {
+        let cellType = stateMap[e.button];
+        if (cellType && e.target.classList.contains('cell')) {
             e.preventDefault();
-            isDrawing = true;
-            // gridContainer.classList.add('is-drawing');
-            if (e.target.classList.contains('cell')) {
-                // drawCell(e.target, 0);
-                e.target.classList.add('yin');
-            e.target.classList.remove('empty');
-            }
+            drawingButton = e.button;
+            let rev = e.target.classList.contains(cellType) ? 'empty' : cellType;
+            e.target.classList.remove('empty', 'yin', 'yang');
+            e.target.classList.add(rev);
         }
     });
 
     gridContainer.addEventListener('mouseover', (e) => {
-        if (isDrawing && e.target.classList.contains('cell')) {
-            e.target.classList.add('yin');
-            e.target.classList.remove('empty');
+        let cellType = stateMap[drawingButton];
+        if (drawingButton !== null && e.target.classList.contains('cell')) {
+            let rev = e.target.classList.contains(cellType) ? 'empty' : cellType;
+            e.target.classList.remove('empty', 'yin', 'yang');
+            e.target.classList.add(rev);
         }
     });
 
     document.addEventListener('mouseup', () => {
-        isDrawing = false;
-        // gridContainer.classList.remove('is-drawing');
+        drawingButton = null;
     });
 </script>
 </body>
