@@ -33,28 +33,39 @@
         /* 网格容器：通过 gap + 背景色实现浅边框 */
         .grid {
             display: grid;
-            background-color: rgb(34, 34, 34);
-            gap: 1px;
-            padding: 1px;
+            background-color: rgb(171, 171, 171);
+            gap: 2px;
+            padding: 2px;
             width: min(85vw, 85vh, 560px);
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
         }
 
         /* 每个格子：白色背景，无任何鼠标交互样式 */
         .cell {
-            background-color: #ffffff;
+            /* background-color: #ffffff; */
             width: 100%;
             aspect-ratio: 1 / 1;
         }
 
-        /* 完全无 hover / active 效果，保证无交互感 */
-        /* .cell:hover,
-        .cell:active {
+        .cell.empty:hover {
+            background-color: #ddecff;
+        }
+
+        .empty.cell {
+            background-color: #ffffff;
+        }
+        .yin.cell {
+            background-color: #a4b0ff;
+        }
+        .yang.cell {
+            background-color: #fcffa0;
+        }
+        /* .is-drawing .cell:hover {
             background-color: #ffffff;
         } */
 
         .caption {
-            font-size: 0.85rem;
+            font-size: 2rem;
             color: #030303;
             letter-spacing: 0.3px;
             background: #fefefe;
@@ -72,10 +83,6 @@
             }
         }
     </style>
-
-<script>
-    console.log("head");
-</script>
 </head>
 <body>
 <div class="grid-wrapper">
@@ -84,7 +91,7 @@
 </div>
 <script>
     // 定义网格大小（可根据需要修改，目前写死为10）
-    const n = 14;   // 未来可以轻松改成 8、12 等任意正整数
+    const n = 9;   // 未来可以轻松改成 8、12 等任意正整数
 
     // 获取容器元素
     const gridContainer = document.getElementById('gridContainer');
@@ -95,9 +102,48 @@
     // 循环生成 n * n 个格子
     for (let i = 0; i < numCells; i++) {
         const cell = document.createElement('div');
-        cell.classList.add('cell');
+        cell.classList.add('cell', 'empty');  // 初始状态为 empty
         gridContainer.appendChild(cell);
     }
+
+    // 绘制功能：鼠标左键涂黑
+    let isDrawing = false;
+
+    function drawCell(cell, c) {
+        switch (c) {
+            case 0:
+                cell.style.backgroundColor = '#000000';
+                break;
+            case 1:
+                cell.style.backgroundColor = '#ffffff';
+                break;
+        }
+    }
+
+    gridContainer.addEventListener('mousedown', (e) => {
+        if (e.button === 0) {
+            e.preventDefault();
+            isDrawing = true;
+            // gridContainer.classList.add('is-drawing');
+            if (e.target.classList.contains('cell')) {
+                // drawCell(e.target, 0);
+                e.target.classList.add('yin');
+            e.target.classList.remove('empty');
+            }
+        }
+    });
+
+    gridContainer.addEventListener('mouseover', (e) => {
+        if (isDrawing && e.target.classList.contains('cell')) {
+            e.target.classList.add('yin');
+            e.target.classList.remove('empty');
+        }
+    });
+
+    document.addEventListener('mouseup', () => {
+        isDrawing = false;
+        // gridContainer.classList.remove('is-drawing');
+    });
 </script>
 </body>
 </html>
